@@ -26,6 +26,13 @@ class HomeController extends Controller
         return view('about');
     }
 
+    public function jadwal()
+    {
+        $jadwals = Pelatihan::orderBy('waktu', 'asc')->get();
+
+        return view('jadwal', compact('jadwals'));
+    }
+
     public function katalog(Request $request)
     {
         $q = $request->query('q');

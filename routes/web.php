@@ -11,6 +11,7 @@ Route::get('/profil', [HomeController::class, 'profile'])->name('profile');
 Route::get('/tentang', [HomeController::class, 'about'])->name('about');
 Route::view('/cara-ikut', 'cara')->name('cara');
 Route::view('/faq', 'faq')->name('faq');
+Route::get('/jadwal', [HomeController::class, 'jadwal'])->name('jadwal');
 Route::get('/pelatihan', [HomeController::class, 'katalog'])->name('katalog');
 Route::get('/pelatihan/{id}', [HomeController::class, 'detail'])->name('katalog.detail')->whereNumber('id');
 
