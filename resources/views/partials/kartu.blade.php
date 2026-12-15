@@ -1,7 +1,10 @@
 <div class="card kartu-jadwal h-100 shadow-sm">
     <div class="position-relative">
         @if ($p->gambar)
-            <img src="{{ asset('storage/' . $p->gambar) }}" class="gambar" alt="{{ $p->tema }}">
+            @php
+                $namaFile = basename($p->gambar);
+            @endphp
+            <img src="{{ asset('gambar-pelatihan/' . $namaFile) }}" class="gambar" alt="{{ $p->tema }}">
         @else
             <div class="kosong"><i class="bi bi-play-circle"></i></div>
         @endif

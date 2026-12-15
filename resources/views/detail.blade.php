@@ -20,7 +20,10 @@
 
         <div class="col-lg-8">
             @if ($pelatihan->gambar)
-                <img src="{{ asset('storage/' . $pelatihan->gambar) }}" class="img-fluid rounded-4 shadow-sm w-100 mb-4" style="max-height:400px; object-fit:cover;" alt="{{ $pelatihan->tema }}">
+                @php
+                    $namaFile = basename($pelatihan->gambar);
+                @endphp
+                <img src="{{ asset('gambar-pelatihan/' . $namaFile) }}" class="img-fluid rounded-4 shadow-sm w-100 mb-4" style="max-height:400px; object-fit:cover;" alt="{{ $pelatihan->tema }}">
             @else
                 <div class="rounded-4 d-flex align-items-center justify-content-center text-rose mb-4" style="height:300px; font-size:5rem; background: linear-gradient(135deg, var(--rose-soft), #e2e8f0);">
                     <i class="bi bi-play-circle"></i>
