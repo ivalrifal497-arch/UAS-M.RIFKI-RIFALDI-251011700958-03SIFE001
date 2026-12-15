@@ -4,24 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Pelatihan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class PelatihanController extends Controller
 {
     private function rules(): array
-{
-    return [
-        'tema'      => 'required|string|max:255',
-        'mentor'    => 'required|string|max:255',
-        'platform'  => 'required|string|max:100',
-        'waktu'     => 'required|date',
-        'gambar'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        'deskripsi' => 'nullable|string|max:3000',
-        'materi'    => 'nullable|string|max:3000',
-        'manfaat'   => 'nullable|string|max:3000',
-    ];
-}
+    {
+        return [
+            'tema'      => 'required|string|max:255',
+            'mentor'    => 'required|string|max:255',
+            'platform'  => 'required|string|max:100',
+            'waktu'     => 'required|date',
+            'gambar'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'deskripsi' => 'nullable|string|max:3000',
+            'materi'    => 'nullable|string|max:3000',
+            'manfaat'   => 'nullable|string|max:3000',
+        ];
+    }
 
     private function messages(): array
     {
@@ -53,7 +52,14 @@ class PelatihanController extends Controller
         $data = $request->validate($this->rules(), $this->messages());
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('pelatihan', 'public');
+            $dir = public_path('gambar-pelatihan');
+            if (!is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('gambar');
+            $namaFile = time() . '_' . $file->getClientOriginalName();
+            $file->move($dir, $namaFile);
+            $data['gambar'] = $namaFile;
         }
 
         Pelatihan::create($data);
@@ -81,9 +87,20 @@ class PelatihanController extends Controller
 
         if ($request->hasFile('gambar')) {
             if ($pelatihan->gambar) {
-                Storage::disk('public')->delete($pelatihan->gambar);
+                $fileLama = public_path('gambar-pelatihan/' . basename($pelatihan->gambar));
+                if (file_exists($fileLama)) {
+                    @unlink($fileLama);
+                }
             }
-            $data['gambar'] = $request->file('gambar')->store('pelatihan', 'public');
+
+            $dir = public_path('gambar-pelatihan');
+            if (!is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('gambar');
+            $namaFile = time() . '_' . $file->getClientOriginalName();
+            $file->move($dir, $namaFile);
+            $data['gambar'] = $namaFile;
         }
 
         $pelatihan->update($data);
@@ -97,7 +114,10 @@ class PelatihanController extends Controller
         $pelatihan = Pelatihan::findOrFail($id);
 
         if ($pelatihan->gambar) {
-            Storage::disk('public')->delete($pelatihan->gambar);
+            $fileLama = public_path('gambar-pelatihan/' . basename($pelatihan->gambar));
+            if (file_exists($fileLama)) {
+                @unlink($fileLama);
+            }
         }
 
         $pelatihan->delete();
