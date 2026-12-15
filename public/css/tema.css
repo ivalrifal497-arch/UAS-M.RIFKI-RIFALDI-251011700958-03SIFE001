@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --rose: #e11d48;
+    --rose-dark: #9f1239;
+    --rose-soft: #ffe4e6;
+    --night: #0b1020;
+    --night-2: #161d33;
+    --sand: #faf7f2;
+    --ink: #1e293b;
+}
+
+/* Sembunyikan scrollbar agar tidak tampil batang naik-turun, tetap bisa di-scroll */
+html,
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    margin: 0;
+}
+
+a {
+    color: var(--rose);
+}
+
+.text-rose {
+    color: var(--rose) !important;
+}
+
+/* Tombol */
+.btn {
+    border-radius: .75rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--rose);
+    --bs-btn-border-color: var(--rose);
+    --bs-btn-hover-bg: var(--rose-dark);
+    --bs-btn-hover-border-color: var(--rose-dark);
+    --bs-btn-active-bg: var(--rose-dark);
+    --bs-btn-active-border-color: var(--rose-dark);
+}
+
+.btn-night {
+    background: var(--night);
+    border-color: var(--night);
+    color: #fff;
+}
+
+.btn-night:hover,
+.btn-night:focus {
+    background: var(--night-2);
+    border-color: var(--night-2);
+    color: #fff;
+}
+
+/* Kartu & Form */
+.card {
+    border: 0;
+    border-radius: 1.25rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: .75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 .2rem rgba(225, 29, 72, .18);
+}
+
+/* Paginasi */
+.page-item.active .page-link {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
+}
+
+.page-link {
+    color: var(--rose);
+}
