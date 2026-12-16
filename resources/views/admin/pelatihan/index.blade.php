@@ -38,7 +38,7 @@
                         <td>{{ $p->id_pelatihan }}</td>
                         <td>
                             @if ($p->gambar)
-                                <img src="{{ asset('storage/' . $p->gambar) }}" width="70" class="rounded">
+                                <img src="{{ asset('gambar-pelatihan/' . basename($p->gambar)) }}" width="60" height="45" class="rounded" style="object-fit:cover;">
                             @else
                                 <span class="text-muted small">Tidak ada</span>
                             @endif
