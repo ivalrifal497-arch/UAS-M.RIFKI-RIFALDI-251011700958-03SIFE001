@@ -7,7 +7,7 @@
     <div class="row g-0">
         <div class="col-md-5">
             @if ($pelatihan->gambar)
-                <img src="{{ asset('storage/' . $pelatihan->gambar) }}" class="w-100 h-100" style="object-fit:cover; min-height:260px;" alt="">
+                <img src="{{ asset('gambar-pelatihan/' . basename($pelatihan->gambar)) }}" class="w-100 h-100" style="object-fit:cover; min-height:260px;" alt="">
             @else
                 <div class="d-flex align-items-center justify-content-center h-100 text-rose bg-light" style="min-height:260px; font-size:4rem;">
                     <i class="bi bi-play-circle"></i>
